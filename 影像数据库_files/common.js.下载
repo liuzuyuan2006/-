@@ -1,0 +1,30 @@
+$(".sanh").click(function(){
+  if($(this).attr("class")=="sanh"){
+	  $(this).addClass("tesd")
+	  $(".menu_c").stop().fadeIn(500)
+  }else{
+	  $(this).removeClass("tesd")
+	  $(".menu_c").stop().fadeOut(500)
+  }
+});
+
+function stopBubble(e){
+	//一般用在鼠标或键盘事件上
+	if(e && e.stopPropagation){
+	//W3C取消冒泡事件
+	e.stopPropagation();
+	}else{
+	//IE取消冒泡事件
+	window.event.cancelBubble = true;
+	}
+};
+
+$(function(){
+  $("#right_rmenu").each(function(){
+	  $(this).find(".btn-top").click(function(){
+		  $("html, body").animate({
+			  "scroll-top":0
+		  },"fast");
+	  });
+  });
+});
